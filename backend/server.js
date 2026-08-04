@@ -91,8 +91,8 @@ app.get('/api', (req, res) => {
 
 // Clerk authentication context
 app.use((req, res, next) => {
-  if (!process.env.CLERK_SECRET_KEY) {
-    // If secret key is not set, skip clerkMiddleware to prevent erroring on unauthenticated endpoints
+  if (!process.env.CLERK_SECRET_KEY || !process.env.CLERK_PUBLISHABLE_KEY) {
+    // If either key is not set, skip clerkMiddleware to prevent erroring on unauthenticated endpoints
     return next();
   }
   return clerkMiddleware()(req, res, next);
