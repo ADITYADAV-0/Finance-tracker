@@ -11,7 +11,7 @@ export default defineConfig({
     port: 3000,
     proxy: {
       '/api': {
-        target: 'http://localhost:5000',
+        target: 'fetch(`${import.meta.env.VITE_API_URL}/api/...`)',
         changeOrigin: true,
         secure: false,
       }
